@@ -1,5 +1,940 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CustomPortParser.kt$CustomPortParser$start !in 1..65535 || end !in 1..65535 || start &gt; end || end - start + 1 &gt; 65_535</ID>
+    <ID>ComplexCondition:MainActivity.kt$MainActivity$state.keepScreenOn &amp;&amp; (state.isScanning || state.monitor.isRunning || state.deepScanning != null)</ID>
+    <ID>ComplexCondition:NetworkUtils.kt$NetworkUtils$a !in 0..255 || bFrom !in 0..255 || bTo !in 0..255 || bFrom &gt; bTo || cFrom !in 0..255 || cTo !in 0..255 || cFrom &gt; cTo</ID>
+    <ID>ComplexCondition:NetworkUtils.kt$NetworkUtils$a == 0 &amp;&amp; b == 0 &amp;&amp; c == 0 &amp;&amp; d == 0</ID>
+    <ID>ComplexCondition:ResultsTab.kt$state.hosts.isEmpty() &amp;&amp; state.discoveredUrls.isEmpty() &amp;&amp; !state.isScanning &amp;&amp; state.scanResult != null</ID>
+    <ID>ComplexCondition:ScanModels.kt$openPorts.any { p -&gt; p.port in PRINTER_PORTS || p.service?.contains("printer", true) == true || p.service?.contains("ipp", true) == true || p.service?.contains("jetdirect", true) == true }</ID>
+    <ID>ComplexCondition:ScanModels.kt$openPorts.any { p -&gt; p.port in TV_PORTS || p.service?.contains("dlna", true) == true || p.service?.contains("media", true) == true || p.service?.contains("smart tv", true) == true }</ID>
+    <ID>ComplexCondition:ScanModels.kt$openPorts.any { p -&gt; p.service?.contains("Camera", true) == true || p.service?.contains("Hikvision", true) == true || p.service?.contains("Dahua", true) == true || p.service?.contains("ONVIF", true) == true || p.service?.contains("RTSP", true) == true || p.port in CAMERA_PORTS }</ID>
+    <ID>ComplexCondition:ScanModels.kt$openPorts.any { p -&gt; p.service?.contains("Router", true) == true || p.service?.contains("MikroTik", true) == true || p.service?.contains("Winbox", true) == true || p.service?.contains("TR-069", true) == true || p.service?.contains("UPnP", true) == true || p.port in ROUTER_PORTS }</ID>
+    <ID>ComplexCondition:ScanViewModel.kt$ScanViewModel$existing != null &amp;&amp; (type == ScanType.PING || type == ScanType.TRACE) &amp;&amp; event.host.openPorts.isEmpty()</ID>
+    <ID>CyclomaticComplexMethod:BackupManager.kt$BackupManager$private fun hostArray(hosts: List&lt;HostInfo&gt;)</ID>
+    <ID>CyclomaticComplexMethod:CameraScanner.kt$CameraScanner$private fun probeCameraLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>CyclomaticComplexMethod:CustomPortParser.kt$CustomPortParser$fun parse(input: String): List&lt;Int&gt;?</ID>
+    <ID>CyclomaticComplexMethod:Dialogs.kt$@Composable fun HostDetailDialog( host: HostInfo, isFavorite: Boolean, uptime: List&lt;UptimeEvent&gt;, pingHistory: List&lt;PingEvent&gt; = emptyList(), onToggleFavorite: () -&gt; Unit, onSetLabel: ((String?) -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, onExpandScan: (() -&gt; Unit)? = null, onResolveHostname: (() -&gt; Unit)? = null, onCopyIp: (() -&gt; Unit)? = null, onWol: (() -&gt; Unit)? = null, onRescan: (() -&gt; Unit)? = null, onPing: (() -&gt; Unit)? = null, onDismiss: () -&gt; Unit )</ID>
+    <ID>CyclomaticComplexMethod:DiscoverScanner.kt$DiscoverScanner$private fun detectService(port: Int): String?</ID>
+    <ID>CyclomaticComplexMethod:MdnsNameResolver.kt$MdnsNameResolver$fun discover(timeoutMs: Long = 1200): Map&lt;String, String&gt;</ID>
+    <ID>CyclomaticComplexMethod:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$fun name(): String</ID>
+    <ID>CyclomaticComplexMethod:NetworkUtils.kt$NetworkUtils$fun expandTargetSubnets(input: String): List&lt;SubnetTarget&gt;</ID>
+    <ID>CyclomaticComplexMethod:Pages.kt$@Composable fun MonitorPage( monitor: MonitorState, hosts: List&lt;HostInfo&gt;, uptime: Map&lt;String, List&lt;UptimeEvent&gt;&gt;, networkInfo: NetworkInfo, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String )</ID>
+    <ID>CyclomaticComplexMethod:PortScanner.kt$PortScanner$private fun detectService(port: Int, banner: String?): String?</ID>
+    <ID>CyclomaticComplexMethod:PortScanner.kt$PortScanner$suspend fun deepScan( ip: String, speed: ScanSpeed = ScanSpeed.SEDANG, customPorts: String = "", onProgress: (percent: Int, currentPort: Int) -&gt; Unit = { _, _ -&gt; } ): DeepScanResult</ID>
+    <ID>CyclomaticComplexMethod:ResultsList.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun HostCard( host: HostInfo, onToggleFavorite: (() -&gt; Unit)? = null, onShowDetail: (() -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, isDeepScanBusy: Boolean = false, isSelected: Boolean = false, isFavorite: Boolean = false, isDeepScanning: Boolean = false, selectionMode: Boolean = false, onToggleSelect: (() -&gt; Unit)? = null, pingHistory: List&lt;PingEvent&gt; = emptyList(), compact: Boolean = false, isStale: Boolean = false )</ID>
+    <ID>CyclomaticComplexMethod:ResultsList.kt$private fun getPortIcon(port: PortInfo)</ID>
+    <ID>CyclomaticComplexMethod:ResultsTab.kt$@Composable fun ResultsTab( state: ScanUiState, snackbarHostState: SnackbarHostState, onOpenTab: (MainTab) -&gt; Unit, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null )</ID>
+    <ID>CyclomaticComplexMethod:RouterScanner.kt$RouterScanner$private fun probeRouterLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>CyclomaticComplexMethod:ScanModels.kt$fun HostInfo.deviceKinds(): Set&lt;DeviceKind&gt;</ID>
+    <ID>CyclomaticComplexMethod:ScanViewModel.kt$ScanViewModel$fun rescanHost(ip: String)</ID>
+    <ID>CyclomaticComplexMethod:ScanViewModel.kt$ScanViewModel$private fun launchScan(type: ScanType, target: String)</ID>
+    <ID>CyclomaticComplexMethod:ScanViewModel.kt$ScanViewModel$private fun startMonitor(target: String)</ID>
+    <ID>CyclomaticComplexMethod:ScannerManager.kt$ScannerManager$fun scan( type: ScanType, target: String, speed: ScanSpeed = ScanSpeed.SEDANG, customPorts: String = "" ): Flow&lt;ScanEvent&gt;</ID>
+    <ID>EmptyElseBlock:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$if (jumps == 0) pos = p + 1</ID>
+    <ID>EmptyElseBlock:ScanNotifier.kt$ScanNotifier$if (isNotEmpty()) append(" · ")</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun AboutDialog(onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun AmbientDashboard(monitor: MonitorState, gateway: String, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun ConstellationDialog(hosts: List&lt;HostInfo&gt;, gateway: String, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun DetailLine(label: String, value: String)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun HistoryRow(entry: ScanHistoryEntry)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun HostDetailDialog( host: HostInfo, isFavorite: Boolean, uptime: List&lt;UptimeEvent&gt;, pingHistory: List&lt;PingEvent&gt; = emptyList(), onToggleFavorite: () -&gt; Unit, onSetLabel: ((String?) -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, onExpandScan: (() -&gt; Unit)? = null, onResolveHostname: (() -&gt; Unit)? = null, onCopyIp: (() -&gt; Unit)? = null, onWol: (() -&gt; Unit)? = null, onRescan: (() -&gt; Unit)? = null, onPing: (() -&gt; Unit)? = null, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun NetworkSummaryBar( hostCount: Int, onlineCount: Int, newCount: Int, portCount: Int, conflictCount: Int, urlCount: Int )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun PortMatrixDialog(hosts: List&lt;HostInfo&gt;, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun ScanDiffDialog(diff: ScanDiff, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun ScanSpeedDialog( current: ScanSpeed, onSelect: (ScanSpeed) -&gt; Unit, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun SectionHeader(title: String)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun SettingsBody( themeMode: ThemeMode, customPorts: String, notifyNewDevices: Boolean, notifyImportantOffline: Boolean, notifyScanDone: Boolean, keepScreenOn: Boolean, soundEnabled: Boolean, autoDiffDialog: Boolean, compactMode: Boolean, monitorFavoritesOnly: Boolean, onThemeMode: (ThemeMode) -&gt; Unit, onCustomPorts: (String) -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: (String) -&gt; Unit, onNotifyNewDevices: (Boolean) -&gt; Unit, onNotifyImportantOffline: (Boolean) -&gt; Unit, onNotifyScanDone: (Boolean) -&gt; Unit, onKeepScreenOn: (Boolean) -&gt; Unit, onSoundEnabled: (Boolean) -&gt; Unit, onAutoDiffDialog: (Boolean) -&gt; Unit, onCompactMode: (Boolean) -&gt; Unit, onMonitorFavoritesOnly: (Boolean) -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun SettingsSwitch(title: String, checked: Boolean, onChange: (Boolean) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable fun VisualizationDialog( onMap: () -&gt; Unit, onMatrix: () -&gt; Unit, onConstellation: () -&gt; Unit, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun DiffSection(title: String, hosts: List&lt;HostInfo&gt;)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun HelpBullet(text: String)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun NetworkInfoDialog( localIp: String, gateway: String, subnet: String, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String, interfaces: List&lt;NetworkInterfaceInfo&gt;, selectedInterface: String, onSelectInterface: ((String) -&gt; Unit)?, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun PingChart(events: List&lt;PingEvent&gt;)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun SummaryChip(text: String, color: Color)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun UptimeChart(events: List&lt;UptimeEvent&gt;)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@Composable private fun VisualOption(title: String, desc: String, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun HostFilterDialog( deviceFilter: DeviceFilter, onDeviceFilter: (DeviceFilter) -&gt; Unit, statusFilter: HostStatusFilter, onStatusFilter: (HostStatusFilter) -&gt; Unit, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun MonitorDisplay(monitor: MonitorState, onDashboard: (() -&gt; Unit)? = null)</ID>
+    <ID>FunctionNaming:Dialogs.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun NetworkMapDialog( hosts: List&lt;HostInfo&gt;, gateway: String, onHostClick: (HostInfo) -&gt; Unit = {}, onDismiss: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:Dialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun NetworkInfoBar( localIp: String, gateway: String, subnet: String, interfaces: List&lt;NetworkInterfaceInfo&gt;, selectedInterface: String, onSelectInterface: ((String) -&gt; Unit)?, gatewayOnline: Boolean? = null, gatewayLatencyMs: Long? = null, internetOnline: Boolean? = null, internetLatencyMs: Long? = null, networkQualityLabel: String = "", networkQualityColor: Long = 0xFF00695C )</ID>
+    <ID>FunctionNaming:MainScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MainScreen( state: ScanUiState, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onToggleSettings: (() -&gt; Unit)? = null, onSetThemeMode: ((ThemeMode) -&gt; Unit)? = null, onSetCustomPorts: ((String) -&gt; Unit)? = null, onExportBackup: (() -&gt; Unit)? = null, onImportBackup: ((String) -&gt; Unit)? = null, onSetNotifyNewDevices: ((Boolean) -&gt; Unit)? = null, onSetNotifyImportantOffline: ((Boolean) -&gt; Unit)? = null, onSetNotifyScanDone: ((Boolean) -&gt; Unit)? = null, onSetKeepScreenOn: ((Boolean) -&gt; Unit)? = null, onSetSoundEnabled: ((Boolean) -&gt; Unit)? = null, onSetAutoDiffDialog: ((Boolean) -&gt; Unit)? = null, onSetCompactMode: ((Boolean) -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onCopyAll: (() -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onClearResults: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onAbout: (() -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null, onSetMonitorFavoritesOnly: ((Boolean) -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:Pages.kt$@Composable fun HistoryPage(history: List&lt;ScanHistoryEntry&gt;)</ID>
+    <ID>FunctionNaming:Pages.kt$@Composable fun MonitorPage( monitor: MonitorState, hosts: List&lt;HostInfo&gt;, uptime: Map&lt;String, List&lt;UptimeEvent&gt;&gt;, networkInfo: NetworkInfo, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String )</ID>
+    <ID>FunctionNaming:Pages.kt$@Composable fun SettingsPage( themeMode: ThemeMode, customPorts: String, notifyNewDevices: Boolean, notifyImportantOffline: Boolean, notifyScanDone: Boolean, keepScreenOn: Boolean, soundEnabled: Boolean, autoDiffDialog: Boolean, compactMode: Boolean, monitorFavoritesOnly: Boolean, onThemeMode: (ThemeMode) -&gt; Unit, onCustomPorts: (String) -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: (String) -&gt; Unit, onNotifyNewDevices: (Boolean) -&gt; Unit, onNotifyImportantOffline: (Boolean) -&gt; Unit, onNotifyScanDone: (Boolean) -&gt; Unit, onKeepScreenOn: (Boolean) -&gt; Unit, onSoundEnabled: (Boolean) -&gt; Unit, onAutoDiffDialog: (Boolean) -&gt; Unit, onCompactMode: (Boolean) -&gt; Unit, onMonitorFavoritesOnly: (Boolean) -&gt; Unit )</ID>
+    <ID>FunctionNaming:ResultsList.kt$@Composable fun PortInfoDialog(port: PortInfo, onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ResultsList.kt$@Composable fun UrlCard(url: UrlDiscovery)</ID>
+    <ID>FunctionNaming:ResultsList.kt$@Composable private fun PingSparkline(events: List&lt;PingEvent&gt;)</ID>
+    <ID>FunctionNaming:ResultsList.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun HostCard( host: HostInfo, onToggleFavorite: (() -&gt; Unit)? = null, onShowDetail: (() -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, isDeepScanBusy: Boolean = false, isSelected: Boolean = false, isFavorite: Boolean = false, isDeepScanning: Boolean = false, selectionMode: Boolean = false, onToggleSelect: (() -&gt; Unit)? = null, pingHistory: List&lt;PingEvent&gt; = emptyList(), compact: Boolean = false, isStale: Boolean = false )</ID>
+    <ID>FunctionNaming:ResultsList.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun PortChip(ip: String, port: PortInfo, selectionMode: Boolean = false, onLongPress: (() -&gt; Unit)? = null)</ID>
+    <ID>FunctionNaming:ResultsTab.kt$@Composable fun ResultsTab( state: ScanUiState, snackbarHostState: SnackbarHostState, onOpenTab: (MainTab) -&gt; Unit, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:ScanControls.kt$@Composable fun ScanActionRow( isScanning: Boolean, onStop: () -&gt; Unit, isPaused: Boolean = false, onPauseResume: (() -&gt; Unit)? = null, onHistory: (() -&gt; Unit)? = null, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:ScanControls.kt$@Composable fun ScanButtonRow( isScanning: Boolean, onScan: (ScanType) -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:ScanControls.kt$@Composable fun TargetInput( value: String, onValueChange: (String) -&gt; Unit, hint: String, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:StatusBar.kt$@Composable fun StatusBar( text: String, isOk: Boolean, isScanning: Boolean, progress: String, progressPercent: Float, modifier: Modifier = Modifier )</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable @Suppress("DEPRECATION") fun NetRadarTheme( darkThemeOverride: Boolean? = null, amoled: Boolean = false, content: @Composable () -&gt; Unit )</ID>
+    <ID>LargeClass:ScanViewModel.kt$ScanViewModel : AndroidViewModel</ID>
+    <ID>LongMethod:CameraScanner.kt$CameraScanner$private fun probeCameraLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>LongMethod:Dialogs.kt$@Composable fun AboutDialog(onDismiss: () -&gt; Unit)</ID>
+    <ID>LongMethod:Dialogs.kt$@Composable fun AmbientDashboard(monitor: MonitorState, gateway: String, onDismiss: () -&gt; Unit)</ID>
+    <ID>LongMethod:Dialogs.kt$@Composable fun HostDetailDialog( host: HostInfo, isFavorite: Boolean, uptime: List&lt;UptimeEvent&gt;, pingHistory: List&lt;PingEvent&gt; = emptyList(), onToggleFavorite: () -&gt; Unit, onSetLabel: ((String?) -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, onExpandScan: (() -&gt; Unit)? = null, onResolveHostname: (() -&gt; Unit)? = null, onCopyIp: (() -&gt; Unit)? = null, onWol: (() -&gt; Unit)? = null, onRescan: (() -&gt; Unit)? = null, onPing: (() -&gt; Unit)? = null, onDismiss: () -&gt; Unit )</ID>
+    <ID>LongMethod:Dialogs.kt$@Composable fun SettingsBody( themeMode: ThemeMode, customPorts: String, notifyNewDevices: Boolean, notifyImportantOffline: Boolean, notifyScanDone: Boolean, keepScreenOn: Boolean, soundEnabled: Boolean, autoDiffDialog: Boolean, compactMode: Boolean, monitorFavoritesOnly: Boolean, onThemeMode: (ThemeMode) -&gt; Unit, onCustomPorts: (String) -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: (String) -&gt; Unit, onNotifyNewDevices: (Boolean) -&gt; Unit, onNotifyImportantOffline: (Boolean) -&gt; Unit, onNotifyScanDone: (Boolean) -&gt; Unit, onKeepScreenOn: (Boolean) -&gt; Unit, onSoundEnabled: (Boolean) -&gt; Unit, onAutoDiffDialog: (Boolean) -&gt; Unit, onCompactMode: (Boolean) -&gt; Unit, onMonitorFavoritesOnly: (Boolean) -&gt; Unit )</ID>
+    <ID>LongMethod:Dialogs.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun NetworkMapDialog( hosts: List&lt;HostInfo&gt;, gateway: String, onHostClick: (HostInfo) -&gt; Unit = {}, onDismiss: () -&gt; Unit )</ID>
+    <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>LongMethod:MainScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MainScreen( state: ScanUiState, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onToggleSettings: (() -&gt; Unit)? = null, onSetThemeMode: ((ThemeMode) -&gt; Unit)? = null, onSetCustomPorts: ((String) -&gt; Unit)? = null, onExportBackup: (() -&gt; Unit)? = null, onImportBackup: ((String) -&gt; Unit)? = null, onSetNotifyNewDevices: ((Boolean) -&gt; Unit)? = null, onSetNotifyImportantOffline: ((Boolean) -&gt; Unit)? = null, onSetNotifyScanDone: ((Boolean) -&gt; Unit)? = null, onSetKeepScreenOn: ((Boolean) -&gt; Unit)? = null, onSetSoundEnabled: ((Boolean) -&gt; Unit)? = null, onSetAutoDiffDialog: ((Boolean) -&gt; Unit)? = null, onSetCompactMode: ((Boolean) -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onCopyAll: (() -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onClearResults: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onAbout: (() -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null, onSetMonitorFavoritesOnly: ((Boolean) -&gt; Unit)? = null )</ID>
+    <ID>LongMethod:Pages.kt$@Composable fun MonitorPage( monitor: MonitorState, hosts: List&lt;HostInfo&gt;, uptime: Map&lt;String, List&lt;UptimeEvent&gt;&gt;, networkInfo: NetworkInfo, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String )</ID>
+    <ID>LongMethod:ResultsList.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun HostCard( host: HostInfo, onToggleFavorite: (() -&gt; Unit)? = null, onShowDetail: (() -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, isDeepScanBusy: Boolean = false, isSelected: Boolean = false, isFavorite: Boolean = false, isDeepScanning: Boolean = false, selectionMode: Boolean = false, onToggleSelect: (() -&gt; Unit)? = null, pingHistory: List&lt;PingEvent&gt; = emptyList(), compact: Boolean = false, isStale: Boolean = false )</ID>
+    <ID>LongMethod:ResultsTab.kt$@Composable fun ResultsTab( state: ScanUiState, snackbarHostState: SnackbarHostState, onOpenTab: (MainTab) -&gt; Unit, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null )</ID>
+    <ID>LongMethod:RouterScanner.kt$RouterScanner$private fun probeRouterLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>LongMethod:ScanLoop.kt$ScanLoop$suspend fun scanSubnets( subnets: List&lt;NetworkUtils.SubnetTarget&gt;, speed: ScanSpeed, label: String, scanOne: suspend (String) -&gt; HostInfo?, onEvent: suspend (ScanEvent) -&gt; Unit )</ID>
+    <ID>LongMethod:ScanViewModel.kt$ScanViewModel$private fun launchScan(type: ScanType, target: String)</ID>
+    <ID>LongMethod:ScanViewModel.kt$ScanViewModel$private fun startMonitor(target: String)</ID>
+    <ID>LongParameterList:Dialogs.kt$( host: HostInfo, isFavorite: Boolean, uptime: List&lt;UptimeEvent&gt;, pingHistory: List&lt;PingEvent&gt; = emptyList(), onToggleFavorite: () -&gt; Unit, onSetLabel: ((String?) -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, onExpandScan: (() -&gt; Unit)? = null, onResolveHostname: (() -&gt; Unit)? = null, onCopyIp: (() -&gt; Unit)? = null, onWol: (() -&gt; Unit)? = null, onRescan: (() -&gt; Unit)? = null, onPing: (() -&gt; Unit)? = null, onDismiss: () -&gt; Unit )</ID>
+    <ID>LongParameterList:Dialogs.kt$( hostCount: Int, onlineCount: Int, newCount: Int, portCount: Int, conflictCount: Int, urlCount: Int )</ID>
+    <ID>LongParameterList:Dialogs.kt$( localIp: String, gateway: String, subnet: String, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String, interfaces: List&lt;NetworkInterfaceInfo&gt;, selectedInterface: String, onSelectInterface: ((String) -&gt; Unit)?, onDismiss: () -&gt; Unit )</ID>
+    <ID>LongParameterList:Dialogs.kt$( localIp: String, gateway: String, subnet: String, interfaces: List&lt;NetworkInterfaceInfo&gt;, selectedInterface: String, onSelectInterface: ((String) -&gt; Unit)?, gatewayOnline: Boolean? = null, gatewayLatencyMs: Long? = null, internetOnline: Boolean? = null, internetLatencyMs: Long? = null, networkQualityLabel: String = "", networkQualityColor: Long = 0xFF00695C )</ID>
+    <ID>LongParameterList:Dialogs.kt$( themeMode: ThemeMode, customPorts: String, notifyNewDevices: Boolean, notifyImportantOffline: Boolean, notifyScanDone: Boolean, keepScreenOn: Boolean, soundEnabled: Boolean, autoDiffDialog: Boolean, compactMode: Boolean, monitorFavoritesOnly: Boolean, onThemeMode: (ThemeMode) -&gt; Unit, onCustomPorts: (String) -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: (String) -&gt; Unit, onNotifyNewDevices: (Boolean) -&gt; Unit, onNotifyImportantOffline: (Boolean) -&gt; Unit, onNotifyScanDone: (Boolean) -&gt; Unit, onKeepScreenOn: (Boolean) -&gt; Unit, onSoundEnabled: (Boolean) -&gt; Unit, onAutoDiffDialog: (Boolean) -&gt; Unit, onCompactMode: (Boolean) -&gt; Unit, onMonitorFavoritesOnly: (Boolean) -&gt; Unit )</ID>
+    <ID>LongParameterList:MainScreen.kt$( state: ScanUiState, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onToggleSettings: (() -&gt; Unit)? = null, onSetThemeMode: ((ThemeMode) -&gt; Unit)? = null, onSetCustomPorts: ((String) -&gt; Unit)? = null, onExportBackup: (() -&gt; Unit)? = null, onImportBackup: ((String) -&gt; Unit)? = null, onSetNotifyNewDevices: ((Boolean) -&gt; Unit)? = null, onSetNotifyImportantOffline: ((Boolean) -&gt; Unit)? = null, onSetNotifyScanDone: ((Boolean) -&gt; Unit)? = null, onSetKeepScreenOn: ((Boolean) -&gt; Unit)? = null, onSetSoundEnabled: ((Boolean) -&gt; Unit)? = null, onSetAutoDiffDialog: ((Boolean) -&gt; Unit)? = null, onSetCompactMode: ((Boolean) -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onCopyAll: (() -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onClearResults: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onAbout: (() -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null, onSetMonitorFavoritesOnly: ((Boolean) -&gt; Unit)? = null )</ID>
+    <ID>LongParameterList:Pages.kt$( monitor: MonitorState, hosts: List&lt;HostInfo&gt;, uptime: Map&lt;String, List&lt;UptimeEvent&gt;&gt;, networkInfo: NetworkInfo, gatewayOnline: Boolean?, gatewayLatencyMs: Long?, internetOnline: Boolean?, internetLatencyMs: Long?, networkQualityLabel: String )</ID>
+    <ID>LongParameterList:Pages.kt$( themeMode: ThemeMode, customPorts: String, notifyNewDevices: Boolean, notifyImportantOffline: Boolean, notifyScanDone: Boolean, keepScreenOn: Boolean, soundEnabled: Boolean, autoDiffDialog: Boolean, compactMode: Boolean, monitorFavoritesOnly: Boolean, onThemeMode: (ThemeMode) -&gt; Unit, onCustomPorts: (String) -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: (String) -&gt; Unit, onNotifyNewDevices: (Boolean) -&gt; Unit, onNotifyImportantOffline: (Boolean) -&gt; Unit, onNotifyScanDone: (Boolean) -&gt; Unit, onKeepScreenOn: (Boolean) -&gt; Unit, onSoundEnabled: (Boolean) -&gt; Unit, onAutoDiffDialog: (Boolean) -&gt; Unit, onCompactMode: (Boolean) -&gt; Unit, onMonitorFavoritesOnly: (Boolean) -&gt; Unit )</ID>
+    <ID>LongParameterList:ResultsList.kt$( host: HostInfo, onToggleFavorite: (() -&gt; Unit)? = null, onShowDetail: (() -&gt; Unit)? = null, onDeepScan: (() -&gt; Unit)? = null, isDeepScanBusy: Boolean = false, isSelected: Boolean = false, isFavorite: Boolean = false, isDeepScanning: Boolean = false, selectionMode: Boolean = false, onToggleSelect: (() -&gt; Unit)? = null, pingHistory: List&lt;PingEvent&gt; = emptyList(), compact: Boolean = false, isStale: Boolean = false )</ID>
+    <ID>LongParameterList:ResultsTab.kt$( state: ScanUiState, snackbarHostState: SnackbarHostState, onOpenTab: (MainTab) -&gt; Unit, onTargetChange: (String) -&gt; Unit, onScan: (ScanType) -&gt; Unit, onStop: () -&gt; Unit, onPauseResume: (() -&gt; Unit)? = null, onCopyIp: ((String) -&gt; Unit)? = null, onToggleHostSelect: ((String) -&gt; Unit)? = null, onDeleteSelected: (() -&gt; Unit)? = null, onUndoDelete: (() -&gt; Unit)? = null, onSelectAllHosts: (() -&gt; Unit)? = null, onClearSelection: (() -&gt; Unit)? = null, onWol: ((String, String) -&gt; Unit)? = null, onSortMode: ((SortMode) -&gt; Unit)? = null, onSelectScanSpeed: ((ScanSpeed) -&gt; Unit)? = null, onSearchChange: ((String) -&gt; Unit)? = null, onDeviceFilter: ((DeviceFilter) -&gt; Unit)? = null, onStatusFilter: ((HostStatusFilter) -&gt; Unit)? = null, onRescanHost: ((String) -&gt; Unit)? = null, onSelectInterface: ((String) -&gt; Unit)? = null, onToggleFavorite: ((String) -&gt; Unit)? = null, onDeepScan: ((String) -&gt; Unit)? = null, onCancelDeepScan: (() -&gt; Unit)? = null, onPingHost: ((String) -&gt; Unit)? = null, onExpandScan: ((String) -&gt; Unit)? = null, onResolveHostname: ((String) -&gt; Unit)? = null, onSetHostLabel: ((String, String?) -&gt; Unit)? = null, onDiffDialogShown: (() -&gt; Unit)? = null, onConfirmWideScan: (() -&gt; Unit)? = null, onCancelWideScan: (() -&gt; Unit)? = null, onResumeScan: (() -&gt; Unit)? = null, onClearCheckpoint: (() -&gt; Unit)? = null )</ID>
+    <ID>LongParameterList:ScanControls.kt$( isScanning: Boolean, onStop: () -&gt; Unit, isPaused: Boolean = false, onPauseResume: (() -&gt; Unit)? = null, onHistory: (() -&gt; Unit)? = null, modifier: Modifier = Modifier )</ID>
+    <ID>LongParameterList:ScanLoop.kt$ScanLoop$( ip: String, arpTable: Map&lt;String, String&gt;, isAlive: Boolean = true, latencyMs: Long? = null, ttl: Int? = null, openPorts: List&lt;PortInfo&gt; = emptyList() )</ID>
+    <ID>LongParameterList:ScanNotifier.kt$ScanNotifier$( channel: String, channelName: String, importance: Int, title: String, text: String, id: Int, ongoing: Boolean, progress: Int? = null )</ID>
+    <ID>LongParameterList:StatusBar.kt$( text: String, isOk: Boolean, isScanning: Boolean, progress: String, progressPercent: Float, modifier: Modifier = Modifier )</ID>
+    <ID>LoopWithTooManyJumpStatements:BackupManager.kt$BackupManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CameraScanner.kt$CameraScanner$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MdnsNameResolver.kt$MdnsNameResolver$while</ID>
+    <ID>LoopWithTooManyJumpStatements:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$while</ID>
+    <ID>LoopWithTooManyJumpStatements:PortScanner.kt$PortScanner$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ResultsStore.kt$ResultsStore$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RouterScanner.kt$RouterScanner$for</ID>
+    <ID>LoopWithTooManyJumpStatements:TracerouteScanner.kt$TracerouteScanner$for</ID>
+    <ID>MagicNumber:BackupManager.kt$BackupManager$65535</ID>
+    <ID>MagicNumber:BackupManagerTest.kt$BackupManagerTest$200</ID>
+    <ID>MagicNumber:BackupManagerTest.kt$BackupManagerTest$22</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$25</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$34567</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$37215</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$37777</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$443</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$554</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$6666</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$7070</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$80</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$8080</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$8443</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$85</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$8554</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$87</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$8899</ID>
+    <ID>MagicNumber:CameraScanner.kt$CameraScanner$9000</ID>
+    <ID>MagicNumber:Color.kt$0xFF00695C</ID>
+    <ID>MagicNumber:Color.kt$0xFF00897B</ID>
+    <ID>MagicNumber:Color.kt$0xFF121212</ID>
+    <ID>MagicNumber:Color.kt$0xFF1565C0</ID>
+    <ID>MagicNumber:Color.kt$0xFF1E1E1E</ID>
+    <ID>MagicNumber:Color.kt$0xFF212121</ID>
+    <ID>MagicNumber:Color.kt$0xFF252525</ID>
+    <ID>MagicNumber:Color.kt$0xFF2E7D32</ID>
+    <ID>MagicNumber:Color.kt$0xFF333333</ID>
+    <ID>MagicNumber:Color.kt$0xFF4DB6AC</ID>
+    <ID>MagicNumber:Color.kt$0xFF757575</ID>
+    <ID>MagicNumber:Color.kt$0xFF90A4AE</ID>
+    <ID>MagicNumber:Color.kt$0xFFC62828</ID>
+    <ID>MagicNumber:Color.kt$0xFFE0E0E0</ID>
+    <ID>MagicNumber:Color.kt$0xFFE65100</ID>
+    <ID>MagicNumber:Color.kt$0xFFF5F5F5</ID>
+    <ID>MagicNumber:Color.kt$0xFFFFFFFF</ID>
+    <ID>MagicNumber:CustomPortParser.kt$CustomPortParser$65535</ID>
+    <ID>MagicNumber:CustomPortParser.kt$CustomPortParser$65_535</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$1000</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$22</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$443</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$80</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$8000</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$8001</ID>
+    <ID>MagicNumber:CustomPortParserTest.kt$CustomPortParserTest$8002</ID>
+    <ID>MagicNumber:Dialogs.kt$0.25f</ID>
+    <ID>MagicNumber:Dialogs.kt$0.75f</ID>
+    <ID>MagicNumber:Dialogs.kt$0x1F000000</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF00ACC1</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF1E88E5</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF43A047</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF5E35B1</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF6D4C41</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFF8E24AA</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFFD81B60</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFFE53935</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFFFB8C00</ID>
+    <ID>MagicNumber:Dialogs.kt$0xFFFFB300</ID>
+    <ID>MagicNumber:Dialogs.kt$10</ID>
+    <ID>MagicNumber:Dialogs.kt$100</ID>
+    <ID>MagicNumber:Dialogs.kt$1000</ID>
+    <ID>MagicNumber:Dialogs.kt$123</ID>
+    <ID>MagicNumber:Dialogs.kt$125</ID>
+    <ID>MagicNumber:Dialogs.kt$136</ID>
+    <ID>MagicNumber:Dialogs.kt$137</ID>
+    <ID>MagicNumber:Dialogs.kt$144</ID>
+    <ID>MagicNumber:Dialogs.kt$150</ID>
+    <ID>MagicNumber:Dialogs.kt$16</ID>
+    <ID>MagicNumber:Dialogs.kt$164</ID>
+    <ID>MagicNumber:Dialogs.kt$16f</ID>
+    <ID>MagicNumber:Dialogs.kt$174</ID>
+    <ID>MagicNumber:Dialogs.kt$18</ID>
+    <ID>MagicNumber:Dialogs.kt$198</ID>
+    <ID>MagicNumber:Dialogs.kt$200</ID>
+    <ID>MagicNumber:Dialogs.kt$224</ID>
+    <ID>MagicNumber:Dialogs.kt$24</ID>
+    <ID>MagicNumber:Dialogs.kt$24f</ID>
+    <ID>MagicNumber:Dialogs.kt$26f</ID>
+    <ID>MagicNumber:Dialogs.kt$3</ID>
+    <ID>MagicNumber:Dialogs.kt$32f</ID>
+    <ID>MagicNumber:Dialogs.kt$3600</ID>
+    <ID>MagicNumber:Dialogs.kt$4</ID>
+    <ID>MagicNumber:Dialogs.kt$40</ID>
+    <ID>MagicNumber:Dialogs.kt$443</ID>
+    <ID>MagicNumber:Dialogs.kt$46</ID>
+    <ID>MagicNumber:Dialogs.kt$5</ID>
+    <ID>MagicNumber:Dialogs.kt$50</ID>
+    <ID>MagicNumber:Dialogs.kt$5f</ID>
+    <ID>MagicNumber:Dialogs.kt$60</ID>
+    <ID>MagicNumber:Dialogs.kt$60_000</ID>
+    <ID>MagicNumber:Dialogs.kt$60f</ID>
+    <ID>MagicNumber:Dialogs.kt$640</ID>
+    <ID>MagicNumber:Dialogs.kt$70</ID>
+    <ID>MagicNumber:Dialogs.kt$700</ID>
+    <ID>MagicNumber:Dialogs.kt$8</ID>
+    <ID>MagicNumber:Dialogs.kt$8443</ID>
+    <ID>MagicNumber:Dialogs.kt$900</ID>
+    <ID>MagicNumber:Dialogs.kt$9f</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$111</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$135</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$139</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$2049</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$21</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$22</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$23</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$34567</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$37215</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$37777</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$445</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$5000</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$554</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$7547</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$80</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$8080</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$8291</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$8554</ID>
+    <ID>MagicNumber:DiscoverScanner.kt$DiscoverScanner$8899</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$1001</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$33</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$0x80</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$12</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$1900</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$1_000_000</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$250</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$3</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$33</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$4</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$40</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$4096</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$5</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$5353</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver$8</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$0x3F</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$0xC0</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$0xFF</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$24</ID>
+    <ID>MagicNumber:MdnsNameResolver.kt$MdnsNameResolver.DnsCursor$8</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$0x1B</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$0x58</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$10</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$11</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$12</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$120</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$13</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$3</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$33</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$4</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$5</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$50</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$6</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$7</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$8</ID>
+    <ID>MagicNumber:MdnsNameResolverTest.kt$MdnsNameResolverTest$9</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$0xFF</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$0xFFFFFF00L</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$16</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$24</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$255</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$256</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$256L</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$3</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$32</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$4</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$5</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$6</ID>
+    <ID>MagicNumber:NetworkUtils.kt$NetworkUtils$8</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$10</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$200</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$251</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$254</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$255</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$256</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$5</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$50</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$61440</ID>
+    <ID>MagicNumber:NetworkUtilsTest.kt$NetworkUtilsTest$65536</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$128</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$161</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$1900</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$23</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$2601</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$2602</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$32</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$34567</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$37215</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$37777</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$5000</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$554</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$64</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$6666</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$7070</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$7547</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$8291</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$8554</ID>
+    <ID>MagicNumber:OsDetector.kt$OsDetector$8899</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$128</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$23</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$255</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$30</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$34567</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$554</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$64</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$7547</ID>
+    <ID>MagicNumber:OsDetectorTest.kt$OsDetectorTest$8291</ID>
+    <ID>MagicNumber:Pages.kt$100</ID>
+    <ID>MagicNumber:Pages.kt$1000</ID>
+    <ID>MagicNumber:Pages.kt$24</ID>
+    <ID>MagicNumber:Pages.kt$60</ID>
+    <ID>MagicNumber:PingUtil.kt$PingUtil$10</ID>
+    <ID>MagicNumber:PingUtil.kt$PingUtil$1000</ID>
+    <ID>MagicNumber:PingUtil.kt$PingUtil$10_000</ID>
+    <ID>MagicNumber:PingUtil.kt$PingUtil$200</ID>
+    <ID>MagicNumber:PingUtil.kt$PingUtil$999</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$16</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$21</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$22</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$23</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$2375</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$3306</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$3389</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$34567</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$443</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$445</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$554</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$5555</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$60</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$65535</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$70</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$80</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$8291</ID>
+    <ID>MagicNumber:PortRangeParserTest.kt$PortRangeParserTest$9999</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$100</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$111</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$135</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$139</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$1433</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$150</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$1521</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$2049</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$21</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$22</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$23</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$2375</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$2376</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$250</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$27017</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$3000</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$3128</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$3306</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$3307</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$3389</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$443</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$444</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$445</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$5</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$5000</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$53</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$5432</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$5555</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$5900</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$6379</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$65535</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$7547</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$80</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8000</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8080</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$81</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8291</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8443</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8444</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$8888</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$9000</ID>
+    <ID>MagicNumber:PortScanner.kt$PortScanner$9090</ID>
+    <ID>MagicNumber:ResultsList.kt$0xFFE6A23C</ID>
+    <ID>MagicNumber:ResultsList.kt$0xFFFFB300</ID>
+    <ID>MagicNumber:ResultsList.kt$10</ID>
+    <ID>MagicNumber:ResultsList.kt$200</ID>
+    <ID>MagicNumber:ResultsList.kt$30</ID>
+    <ID>MagicNumber:ResultsList.kt$3000</ID>
+    <ID>MagicNumber:ResultsList.kt$301</ID>
+    <ID>MagicNumber:ResultsList.kt$302</ID>
+    <ID>MagicNumber:ResultsList.kt$401</ID>
+    <ID>MagicNumber:ResultsList.kt$403</ID>
+    <ID>MagicNumber:ResultsList.kt$443</ID>
+    <ID>MagicNumber:ResultsList.kt$50</ID>
+    <ID>MagicNumber:ResultsList.kt$500</ID>
+    <ID>MagicNumber:ResultsList.kt$5000</ID>
+    <ID>MagicNumber:ResultsList.kt$80</ID>
+    <ID>MagicNumber:ResultsList.kt$8000</ID>
+    <ID>MagicNumber:ResultsList.kt$8080</ID>
+    <ID>MagicNumber:ResultsList.kt$8081</ID>
+    <ID>MagicNumber:ResultsList.kt$81</ID>
+    <ID>MagicNumber:ResultsList.kt$8443</ID>
+    <ID>MagicNumber:ResultsList.kt$8888</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$21</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$22</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$23</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$25</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$2601</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$2602</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$443</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$5000</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$7547</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$80</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$8080</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$8291</ID>
+    <ID>MagicNumber:RouterScanner.kt$RouterScanner$8443</ID>
+    <ID>MagicNumber:ScanControlTest.kt$ScanControlTest$17</ID>
+    <ID>MagicNumber:ScanControlTest.kt$ScanControlTest$50</ID>
+    <ID>MagicNumber:ScanLoop.kt$ScanLoop$1000</ID>
+    <ID>MagicNumber:ScanLoop.kt$ScanLoop$300</ID>
+    <ID>MagicNumber:ScanLoop.kt$ScanLoop$4</ID>
+    <ID>MagicNumber:ScanLoopTest.kt$ScanLoopTest$10</ID>
+    <ID>MagicNumber:ScanLoopTest.kt$ScanLoopTest$999</ID>
+    <ID>MagicNumber:ScanModels.kt$111</ID>
+    <ID>MagicNumber:ScanModels.kt$135</ID>
+    <ID>MagicNumber:ScanModels.kt$139</ID>
+    <ID>MagicNumber:ScanModels.kt$1883</ID>
+    <ID>MagicNumber:ScanModels.kt$1926</ID>
+    <ID>MagicNumber:ScanModels.kt$2049</ID>
+    <ID>MagicNumber:ScanModels.kt$21</ID>
+    <ID>MagicNumber:ScanModels.kt$2323</ID>
+    <ID>MagicNumber:ScanModels.kt$3260</ID>
+    <ID>MagicNumber:ScanModels.kt$34567</ID>
+    <ID>MagicNumber:ScanModels.kt$37215</ID>
+    <ID>MagicNumber:ScanModels.kt$37777</ID>
+    <ID>MagicNumber:ScanModels.kt$445</ID>
+    <ID>MagicNumber:ScanModels.kt$4747</ID>
+    <ID>MagicNumber:ScanModels.kt$49000</ID>
+    <ID>MagicNumber:ScanModels.kt$5000</ID>
+    <ID>MagicNumber:ScanModels.kt$502</ID>
+    <ID>MagicNumber:ScanModels.kt$515</ID>
+    <ID>MagicNumber:ScanModels.kt$548</ID>
+    <ID>MagicNumber:ScanModels.kt$55000</ID>
+    <ID>MagicNumber:ScanModels.kt$554</ID>
+    <ID>MagicNumber:ScanModels.kt$5555</ID>
+    <ID>MagicNumber:ScanModels.kt$56789</ID>
+    <ID>MagicNumber:ScanModels.kt$5683</ID>
+    <ID>MagicNumber:ScanModels.kt$623</ID>
+    <ID>MagicNumber:ScanModels.kt$631</ID>
+    <ID>MagicNumber:ScanModels.kt$6666</ID>
+    <ID>MagicNumber:ScanModels.kt$7070</ID>
+    <ID>MagicNumber:ScanModels.kt$7547</ID>
+    <ID>MagicNumber:ScanModels.kt$8060</ID>
+    <ID>MagicNumber:ScanModels.kt$8291</ID>
+    <ID>MagicNumber:ScanModels.kt$8554</ID>
+    <ID>MagicNumber:ScanModels.kt$873</ID>
+    <ID>MagicNumber:ScanModels.kt$8883</ID>
+    <ID>MagicNumber:ScanModels.kt$8899</ID>
+    <ID>MagicNumber:ScanModels.kt$9100</ID>
+    <ID>MagicNumber:ScanModels.kt$9197</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$110</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$111</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$11211</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$11215</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$123</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$135</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$137</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$138</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$139</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$143</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$161</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$162</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$179</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$20</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$21</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$22</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$23</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$25</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$25565</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$27017</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$32400</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$3306</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$3307</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$33434</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$3389</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$34567</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$37215</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$37777</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$389</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$443</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$445</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$464</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$465</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$4899</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$500</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$5000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$502</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$514</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$520</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$521</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$524</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$53</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$543</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$5432</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$544</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$546</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$547</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$548</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$554</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$5555</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$560</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$563</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$585</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$587</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$5900</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$623</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$631</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$636</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$6378</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$6379</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$639</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$646</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$666</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$6666</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$69</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$691</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$694</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$698</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$7001</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$749</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$750</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$751</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$7547</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$80</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8001</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8080</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8081</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8082</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8291</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8443</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8444</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$8888</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$9000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortDescriptions$9090</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$10000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$110</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$135</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$139</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$143</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$1433</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$1434</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$1521</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$161</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$162</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$1723</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$1883</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$2000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$2049</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$21</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$22</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$23</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$2323</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$2375</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$2376</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$25</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$27017</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3128</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3260</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3306</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3307</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3388</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$3389</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$443</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$4444</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$445</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$4848</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$502</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5060</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$515</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$53</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5432</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$548</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$554</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5555</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5683</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$5900</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$631</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$6378</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$6379</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$6666</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$7001</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$7547</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$80</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8001</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8080</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8081</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8082</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8083</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8084</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8085</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$81</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8291</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8443</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8444</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$873</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8883</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$8888</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$9000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$9090</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$9100</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRangeParser$9200</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$135</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$139</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$161</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$21</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$22</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$23</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$2323</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$2375</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$2376</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$25</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$27017</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$3306</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$3389</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$34567</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$37215</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$443</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$445</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$5000</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$5060</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$53</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$5432</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$5555</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$5900</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$6379</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$7547</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$80</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$8080</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$8291</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$8888</ID>
+    <ID>MagicNumber:ScanModels.kt$PortRisks$9090</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.CEPAT$15</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.CEPAT$150</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.CEPAT$16</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.CEPAT$50</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.CEPAT$500</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SANGAT_STABIL$3</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SANGAT_STABIL$600</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SANGAT_STABIL$64</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SANGAT_STABIL$70</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SANGAT_STABIL$8</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SEDANG$10</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SEDANG$200</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SEDANG$28</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SEDANG$30</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.SEDANG$400</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.STABIL$15</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.STABIL$150</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.STABIL$40</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.STABIL$400</ID>
+    <ID>MagicNumber:ScanModels.kt$ScanSpeed.STABIL$5</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$139</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$1883</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$21</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$22</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$3260</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$34567</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$37215</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$443</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$445</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$548</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$55000</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$554</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$5555</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$5683</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$631</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$7547</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$80</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$8060</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$8080</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$8291</ID>
+    <ID>MagicNumber:ScanModelsTest.kt$ScanModelsTest$9100</ID>
+    <ID>MagicNumber:ScanNotifier.kt$ScanNotifier$0x7FFFFFFF</ID>
+    <ID>MagicNumber:ScanNotifier.kt$ScanNotifier$100</ID>
+    <ID>MagicNumber:ScanNotifier.kt$ScanNotifier$10000</ID>
+    <ID>MagicNumber:ScanNotifier.kt$ScanNotifier$100000</ID>
+    <ID>MagicNumber:ScanPause.kt$ScanPause$250</ID>
+    <ID>MagicNumber:ScanService.kt$ScanService$100</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$0xFF00695CL</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$0xFF2E7D32L</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$0xFFC62828L</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$0xFFE65100L</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$100</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$1000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$10_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$12</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$15</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$150</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$1500</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$15_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$1_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$254</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$255</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$2_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$30</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$3000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$30_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$3_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$4</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$500</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$5_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$6</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$60</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$60_000</ID>
+    <ID>MagicNumber:ScanViewModel.kt$ScanViewModel$8</ID>
+    <ID>MagicNumber:ScannerManager.kt$ScannerManager$2500</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$139</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$2049</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$21</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$22</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$23</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$250</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$3389</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$34567</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$37215</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$37777</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$445</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$554</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$5900</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$60</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$70</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$8554</ID>
+    <ID>MagicNumber:SoundFeedback.kt$SoundFeedback$8899</ID>
+    <ID>MagicNumber:SoundFeedbackTest.kt$SoundFeedbackTest$22</ID>
+    <ID>MagicNumber:SoundFeedbackTest.kt$SoundFeedbackTest$445</ID>
+    <ID>MagicNumber:SoundFeedbackTest.kt$SoundFeedbackTest$554</ID>
+    <ID>MagicNumber:SoundFeedbackTest.kt$SoundFeedbackTest$80</ID>
+    <ID>MagicNumber:StatusBar.kt$500</ID>
+    <ID>MagicNumber:Theme.kt$0xFF0A0A0A</ID>
+    <ID>MagicNumber:Theme.kt$0xFF1F1F1F</ID>
+    <ID>MagicNumber:TracerouteScanner.kt$TracerouteScanner$10</ID>
+    <ID>MagicNumber:TracerouteScanner.kt$TracerouteScanner$3</ID>
+    <ID>MagicNumber:TracerouteScanner.kt$TracerouteScanner$30</ID>
+    <ID>MagicNumber:TracerouteScanner.kt$TracerouteScanner$300</ID>
+    <ID>MagicNumber:TracerouteScanner.kt$TracerouteScanner$5</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x04</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x05</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x06</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x08</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x10</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x12</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x21</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x2b</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x30</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x34</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x41</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0x7FFFFFFF</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$0xFF</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$123</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$128</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$137</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$15</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$161</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$1900</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$2048</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$256</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$32</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$4</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$48</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$53</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$5353</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpProbe$8</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner$1500</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner$5</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner$800</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner.Companion$3</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner.Companion$4</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner.Companion$5</ID>
+    <ID>MagicNumber:UdpScanner.kt$UdpScanner.Companion$6</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$200</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$30</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$300</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$443</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$500</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$60</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$80</ID>
+    <ID>MagicNumber:UrlPathScanner.kt$UrlPathScanner$800</ID>
+    <ID>MagicNumber:WakeOnLan.kt$WakeOnLan$102</ID>
+    <ID>MagicNumber:WakeOnLan.kt$WakeOnLan$16</ID>
+    <ID>MagicNumber:WakeOnLan.kt$WakeOnLan$255</ID>
+    <ID>MagicNumber:WakeOnLan.kt$WakeOnLan$4</ID>
+    <ID>MagicNumber:WakeOnLan.kt$WakeOnLan$6</ID>
+    <ID>MagicNumber:WakeOnLanTest.kt$WakeOnLanTest$102</ID>
+    <ID>MagicNumber:WakeOnLanTest.kt$WakeOnLanTest$16</ID>
+    <ID>MagicNumber:WakeOnLanTest.kt$WakeOnLanTest$5</ID>
+    <ID>MagicNumber:WakeOnLanTest.kt$WakeOnLanTest$6</ID>
+    <ID>MatchingDeclarationName:MainScreen.kt$MainTab</ID>
+    <ID>MaxLineLength:BackupManager.kt$BackupManager$if (url.isNotBlank()) add(UrlDiscovery(url, value.optInt("code"), value.optString("title").ifBlank { null }))</ID>
+    <ID>MaxLineLength:BackupManagerTest.kt$BackupManagerTest$assertEquals(ThemeMode.AMOLED.storageName, JSONObject(BackupManager.toJson(backup)).getJSONObject("settings").getString("theme"))</ID>
+    <ID>MaxLineLength:CameraScanner.kt$CameraScanner$private suspend</ID>
+    <ID>MaxLineLength:Dialogs.kt$FlowRow</ID>
+    <ID>MaxLineLength:Dialogs.kt$Text("Belum ada riwayat ping — tekan Ping di tab Info", fontSize = 11.sp, color = TextSecondary)</ID>
+    <ID>MaxLineLength:Dialogs.kt$Text("Common Ports (${PortRangeParser.defaultPorts.size})", fontWeight = FontWeight.Bold, fontSize = 12.sp)</ID>
+    <ID>MaxLineLength:Dialogs.kt$Text(row.joinToString(", "), fontSize = 9.sp, fontFamily = FontFamily.Monospace, color = TextSecondary)</ID>
+    <ID>MaxLineLength:Dialogs.kt$val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager</ID>
+    <ID>MaxLineLength:DiscoverScanner.kt$DiscoverScanner$private suspend</ID>
+    <ID>MaxLineLength:Pages.kt$Row</ID>
+    <ID>MaxLineLength:PingStore.kt$PingStore$fun</ID>
+    <ID>MaxLineLength:PingStore.kt$PingStore$val events = ((current[ip] ?: emptyList()) + PingEvent(System.currentTimeMillis(), latencyMs)).takeLast(MAX_PER_HOST)</ID>
+    <ID>MaxLineLength:ResultsList.kt$Icon(Icons.AutoMirrored.Filled.Label, null, Modifier.size(12.dp), tint = MaterialTheme.colorScheme.secondary)</ID>
+    <ID>MaxLineLength:ResultsList.kt$Icon(Icons.Default.CheckCircle, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)</ID>
+    <ID>MaxLineLength:ResultsList.kt$Text(host.hostname, fontSize = 11.sp, color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ResultsList.kt$if (url.title != null) Text(url.title, fontSize = 10.sp, color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ResultsTab.kt$"Deep scan ${state.deepScanning}... ${state.deepScanProgress}% · port ${state.deepScanPort}"</ID>
+    <ID>MaxLineLength:ResultsTab.kt$Text(state.hostSummary, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:RouterScanner.kt$RouterScanner$private suspend</ID>
+    <ID>MaxLineLength:ScanViewModel.kt$ScanViewModel$" · +${d.added.size} baru -${d.removed.size} hilang ~${d.changed.size} berubah"</ID>
+    <ID>MaxLineLength:ScanViewModel.kt$ScanViewModel$_state.update { it.copy(isPaused = false, summary = "Resuming...", summaryColor = 0xFF00695C, isSummaryOk = true) }</ID>
+    <ID>MaxLineLength:ScanViewModel.kt$ScanViewModel$sb.appendLine(buildSummary(ScanResult(_state.value.scanType ?: ScanType.PORT_SCAN, _state.value.target, hosts = hosts, discoveredUrls = urls)))</ID>
+    <ID>MaxLineLength:UdpScanner.kt$UdpProbe$1900 -&gt; "M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 1\r\nST: ssdp:all\r\n\r\n".toByteArray()</ID>
+    <ID>MaxLineLength:UdpScanner.kt$UdpProbe$val pdu = snmpSeq(0xA0.toByte(), intBytes(1, 0x7FFFFFFF) + byteArrayOf(0x02, 0x01, 0x00) + byteArrayOf(0x02, 0x01, 0x00) + varbinds)</ID>
+    <ID>MaxLineLength:UdpScanner.kt$UdpScanner$if</ID>
+    <ID>MaxLineLength:UptimeStore.kt$UptimeStore$fun</ID>
+    <ID>MaxLineLength:UptimeStore.kt$UptimeStore$val events = ((current[ip] ?: emptyList()) + UptimeEvent(System.currentTimeMillis(), online)).takeLast(MAX_PER_HOST)</ID>
+    <ID>NestedBlockDepth:CameraScanner.kt$CameraScanner$private fun probeCameraLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>NestedBlockDepth:MdnsNameResolver.kt$MdnsNameResolver$fun discover(timeoutMs: Long = 1200): Map&lt;String, String&gt;</ID>
+    <ID>NestedBlockDepth:NetworkUtils.kt$NetworkUtils$fun expandTargetSubnets(input: String): List&lt;SubnetTarget&gt;</ID>
+    <ID>NestedBlockDepth:NetworkUtils.kt$NetworkUtils$fun getAvailableInterfaces(): List&lt;NetworkInterfaceInfo&gt;</ID>
+    <ID>NestedBlockDepth:NetworkUtils.kt$NetworkUtils$fun getLocalGateway(): String?</ID>
+    <ID>NestedBlockDepth:NetworkUtils.kt$NetworkUtils$fun getLocalIp(): String?</ID>
+    <ID>NestedBlockDepth:PingUtil.kt$PingUtil$fun pingProbe(ip: String, timeoutMs: Int = 1000): PingProbe?</ID>
+    <ID>NestedBlockDepth:PortScanner.kt$PortScanner$private fun scanPortLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>NestedBlockDepth:RouterScanner.kt$RouterScanner$private fun probeRouterLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>NestedBlockDepth:WakeOnLan.kt$WakeOnLan$fun wake(ip: String, mac: String, port: Int = 9): Boolean</ID>
+    <ID>ReturnCount:CustomPortParser.kt$CustomPortParser$fun parse(input: String): List&lt;Int&gt;?</ID>
+    <ID>ReturnCount:MdnsNameResolver.kt$MdnsNameResolver$internal fun parseSsdp(data: ByteArray, length: Int): String?</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$fun expandTargetSubnets(input: String): List&lt;SubnetTarget&gt;</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$fun getLocalGateway(): String?</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$fun getLocalNetworkPrefix(): String?</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$private fun expandCidrSubnets(baseIp: String, prefix: Int): List&lt;SubnetTarget&gt;</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$private fun expandIpRange(start: List&lt;Int&gt;, end: List&lt;Int&gt;): List&lt;SubnetTarget&gt;</ID>
+    <ID>ReturnCount:NetworkUtils.kt$NetworkUtils$private fun expandSubnets(a: Int, bFrom: Int, bTo: Int, cFrom: Int = 0, cTo: Int = 255): List&lt;SubnetTarget&gt;</ID>
+    <ID>ReturnCount:PingUtil.kt$PingUtil$fun pingProbe(ip: String, timeoutMs: Int = 1000): PingProbe?</ID>
+    <ID>ReturnCount:PortScanner.kt$PortScanner$private fun detectService(port: Int, banner: String?): String?</ID>
+    <ID>ReturnCount:PortScanner.kt$PortScanner$private fun scanPortLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>ReturnCount:RouterScanner.kt$RouterScanner$private fun probeRouterLocked(ip: String, port: Int, timeoutMs: Int): PortInfo?</ID>
+    <ID>ReturnCount:ScanViewModel.kt$ScanViewModel$fun startScan(type: ScanType, force: Boolean = false)</ID>
+    <ID>ReturnCount:ScanViewModel.kt$ScanViewModel$private fun estimateEta(current: Int, total: Int): String</ID>
+    <ID>ReturnCount:ScanViewModel.kt$ScanViewModel$private fun loadFreshCheckpoint(): ScanCheckpointStore.Checkpoint?</ID>
+    <ID>ReturnCount:ScanViewModel.kt$ScanViewModel$private fun uptimeOnlinePct(ip: String): Int</ID>
+    <ID>ReturnCount:TracerouteScanner.kt$TracerouteScanner$private fun parseHop(output: String): Hop</ID>
+    <ID>ReturnCount:WakeOnLan.kt$WakeOnLan$fun buildMagicPacket(mac: String): ByteArray?</ID>
+    <ID>SwallowedException:ScanViewModel.kt$ScanViewModel$e: CancellationException</ID>
+    <ID>TooGenericExceptionCaught:ScanNotifier.kt$ScanNotifier$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ScanViewModel.kt$ScanViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ScanViewModel.kt$ScanViewModel$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ScannerManager.kt$ScannerManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsStore.kt$SettingsStore$e: Exception</ID>
+    <ID>TooManyFunctions:BackupManager.kt$BackupManager</ID>
+    <ID>TooManyFunctions:Dialogs.kt$com.tasirin.network.radar.ui.components.Dialogs.kt</ID>
+    <ID>TooManyFunctions:NetworkUtils.kt$NetworkUtils</ID>
+    <ID>TooManyFunctions:ScanViewModel.kt$ScanViewModel : AndroidViewModel</ID>
+    <ID>UnusedPrivateProperty:CameraScanner.kt$CameraScanner$i</ID>
+    <ID>UnusedPrivateProperty:PortScanner.kt$PortScanner$i</ID>
+    <ID>UnusedPrivateProperty:RouterScanner.kt$RouterScanner$i</ID>
+    <ID>UseRequire:BackupManager.kt$BackupManager$throw IllegalArgumentException("Format backup tidak didukung")</ID>
+    <ID>WildcardImport:CameraScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:CameraScanner.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:CameraScanner.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import androidx.compose.animation.core.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import com.tasirin.network.radar.ui.components.*</ID>
+    <ID>WildcardImport:Dialogs.kt$import com.tasirin.network.radar.ui.theme.*</ID>
+    <ID>WildcardImport:DiscoverScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:DiscoverScanner.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:DiscoverScanner.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import com.tasirin.network.radar.ui.theme.*</ID>
+    <ID>WildcardImport:Pages.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Pages.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Pages.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Pages.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:PingSweep.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:PingSweep.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:PortScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:PortScanner.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:PortScanner.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:ResultsList.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ResultsList.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:ResultsList.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ResultsList.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ResultsList.kt$import com.tasirin.network.radar.ui.theme.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import com.tasirin.network.radar.ui.components.*</ID>
+    <ID>WildcardImport:ResultsTab.kt$import com.tasirin.network.radar.ui.theme.*</ID>
+    <ID>WildcardImport:RouterScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:RouterScanner.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:RouterScanner.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:ScanControls.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ScanControls.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ScanControls.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ScanLoop.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:ScanViewModel.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:ScanViewModel.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:ScanViewModel.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:ScannerManager.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:ScannerManager.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:ScannerManager.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:StatusBar.kt$import androidx.compose.animation.core.*</ID>
+    <ID>WildcardImport:StatusBar.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:StatusBar.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:StatusBar.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Theme.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:UdpScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:UrlPathScanner.kt$import com.tasirin.network.radar.model.*</ID>
+    <ID>WildcardImport:UrlPathScanner.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:UrlPathScanner.kt$import kotlinx.coroutines.flow.*</ID>
+  </CurrentIssues>
 </SmellBaseline>
