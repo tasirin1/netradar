@@ -133,6 +133,41 @@ jobs:
       with:
         gradle-version: 8.9
 
+    - name: Gerbang detekt (audit statis Kotlin)
+      run: gradle detekt --no-daemon
+
+    - name: Tampilkan laporan detekt di log
+      if: always()
+      run: |
+        if [ -f build/reports/detekt/detekt.txt ]; then
+          cat build/reports/detekt/detekt.txt
+        else
+          echo "Laporan detekt tidak ditemukan."
+        fi
+
+    - name: Unggah laporan detekt
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: laporan-detekt
+        path: build/reports/detekt/
+        if-no-files-found: ignore
+
+    # Sementara (pemasangan awal gerbang): bila detekt gagal karena temuan
+    # lama, hasilkan baseline dari temuan itu sebagai artefak untuk
+    # di-commit; langkah ini dihapus sesudah baseline ter-commit.
+    - name: Hasilkan baseline detekt (sementara)
+      if: failure()
+      run: gradle detektBaseline --no-daemon
+
+    - name: Unggah baseline detekt (sementara)
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: baseline-detekt
+        path: config/detekt/baseline.xml
+        if-no-files-found: ignore
+
     - name: Build & test APK release (keystore resmi Tasirin)
       env:
         ANDROID_SDK_ROOT: /opt/android
