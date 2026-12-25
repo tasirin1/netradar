@@ -7,6 +7,10 @@ on:
       - "**.md"
       - "LICENSE"
       - ".gitignore"
+    # branches wajib disebut eksplisit: tags saja membuat push branch
+    # tidak pernah memicu Build (gerbang detekt/build tak jalan di master).
+    branches:
+      - "**"
     tags:
       - "v*"
   pull_request:
